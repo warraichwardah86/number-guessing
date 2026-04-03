@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Guessing Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Number Guessing Game</h2>
+    <p>Guess a number between 1 and 100</p>
+
+    <input type="number" id="guessInput" placeholder="Enter number">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+    <button onclick="resetGame()">Reset</button>
+
+    <p id="result"></p>
+    <p id="attempts"></p>
+  </div>
+
+  <script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      let userGuess = Number(document.getElementById("guessInput").value);
+      attempts++;
+
+      if (!userGuess) {
+        document.getElementById("result").innerText = "Please enter a number!";
+        return;
+      }
+
+      if (userGuess === randomNumber) {
+        document.getElementById("result").innerText = "🎉 Correct! You guessed it!";
+      } else if (userGuess > randomNumber) {
+        document.getElementById("result").innerText = "Too High! Try again.";
+      } else {
+        document.getElementById("result").innerText = "Too Low! Try again.";
+      }
+
+      document.getElementById("attempts").innerText = "Attempts: " + attempts;
+    }
+
+    function resetGame() {
+      randomNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById("result").innerText = "";
+      document.getElementById("attempts").innerText = "";
+      document.getElementById("guessInput").value = "";
+    }
+  </script>
+
+</body>
+</html>
